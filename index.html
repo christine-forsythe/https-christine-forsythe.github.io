@@ -8,7 +8,7 @@
       name="description"
       content="Christine Forsythe is a PMP-certified Project Manager focused on data, AI operations, process improvement, and cross-functional delivery."
     >
-    <link rel="stylesheet" href="styles.css?v=20260529-core-skills-contrast">
+    <link rel="stylesheet" href="styles.css?v=20260617-selected-impact-arrows">
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -73,24 +73,52 @@
             <h2 id="impact-heading">Results from data, AI, and operations delivery.</h2>
           </div>
 
-          <dl class="metric-grid">
-            <div class="metric-card">
-              <dt>8x faster</dt>
-              <dd>Reduced a manual-labor-heavy data collection process from 1,440 hours to 180 hours through business process reengineering.</dd>
-            </div>
-            <div class="metric-card">
-              <dt>87.5% lower</dt>
-              <dd>Cut estimated hourly manpower cost through workflow redesign and automation.</dd>
-            </div>
-            <div class="metric-card">
-              <dt>89% fewer flags</dt>
-              <dd>Reduced inaccurate data flags from a 2.97% baseline to about 0.33%.</dd>
-            </div>
-            <div class="metric-card">
-              <dt>9 hours to 5 minutes</dt>
-              <dd>Optimized an ESG data pipeline to enable same-day QA turnaround.</dd>
-            </div>
-          </dl>
+          <div class="metric-carousel">
+            <button
+              class="metric-scroll-button metric-scroll-button-left"
+              type="button"
+              aria-label="Scroll selected impact cards left"
+              data-scroll-target="selected-impact-carousel"
+              data-scroll-direction="-1"
+            >&lsaquo;</button>
+            <dl class="metric-grid" id="selected-impact-carousel" tabindex="0" aria-label="Selected impact cards">
+              <div class="metric-card">
+                <dt>3-6+ months to 1 week / 30 days</dt>
+                <dd>Overhauled sustainability data delivery workflows with value stream mapping, Lean thinking, automation, and multi-layer QA controls.</dd>
+              </div>
+              <div class="metric-card">
+                <dt>AI-assisted delivery</dt>
+                <dd>Used AI tools to accelerate documentation, sprint planning, SQL/code troubleshooting, QA test planning, and executive summaries with human review and validation controls.</dd>
+              </div>
+              <div class="metric-card">
+                <dt>In-house PM tool</dt>
+                <dd>Built a Codex-assisted project management tool for budgets, timelines, artifacts, ownership, stakeholder preferences, notifications, and progress tracking.</dd>
+              </div>
+              <div class="metric-card">
+                <dt>8x faster</dt>
+                <dd>Reduced a manual-labor-heavy data collection process from 1,440 hours to 180 hours through business process reengineering.</dd>
+              </div>
+              <div class="metric-card">
+                <dt>87.5% lower</dt>
+                <dd>Cut estimated hourly manpower cost through workflow redesign and automation.</dd>
+              </div>
+              <div class="metric-card">
+                <dt>89% fewer flags</dt>
+                <dd>Reduced inaccurate data flags from a 2.97% baseline to about 0.33%.</dd>
+              </div>
+              <div class="metric-card">
+                <dt>9 hours to 5 minutes</dt>
+                <dd>Optimized an ESG data pipeline to enable same-day QA turnaround.</dd>
+              </div>
+            </dl>
+            <button
+              class="metric-scroll-button metric-scroll-button-right"
+              type="button"
+              aria-label="Scroll selected impact cards right"
+              data-scroll-target="selected-impact-carousel"
+              data-scroll-direction="1"
+            >&rsaquo;</button>
+          </div>
         </div>
       </section>
 
@@ -110,12 +138,16 @@
               <div class="role-body">
                 <h3>Project Manager</h3>
                 <ul>
+                  <li>Initiated, led, and managed an operational overhaul of sustainability data delivery workflows, applying value stream mapping, Lean thinking, automation, and multi-layer QA controls to reduce data release timelines from 3-6+ months to within 1 week of XBRL securities report availability and within 30 days of integrated report/sustainability book availability.</li>
+                  <li>Used AI tools to accelerate project documentation, sprint planning materials, SQL/code troubleshooting, QA test planning, and executive summaries while maintaining human review and data validation controls.</li>
+                  <li>Built an in-house project management tool using AI-assisted development with Codex, creating centralized visibility into project budgets, timelines, artifacts, ownership, stakeholder communication preferences, notifications, and sprint/project progress tracking.</li>
                   <li>Initiated and led an AI-driven data collection program, accelerating operations 8x by reducing processing time from 1,440 hours to 180 hours and lowering estimated hourly manpower cost by 87.5%.</li>
                   <li>Led organizational change management for AI tool adoption across development teams, guiding workflow redesign, team enablement, and process integration to improve delivery efficiency.</li>
                   <li>Shifted project intake from reactive execution toward strategic product planning by engaging executives and managers to establish recurring alignment meetings and a prioritized product backlog to guide sprints.</li>
                   <li>Initiated and led a product data-accuracy improvement project; with only 45% of the work completed, reduced user-reported inaccurate data flags by at least 89%, from a baseline dataset error rate of 2.97% to approximately 0.33%.</li>
                   <li>Directed sprint planning, task allocation, and cross-functional coordination; clarified ownership, timelines, dependencies, and contingency coverage to reduce delivery risk.</li>
                   <li>Implemented scalable documentation, change-log, and bug-tracking systems that improved knowledge sharing, issue traceability, release readiness, and operational resilience.</li>
+                  <li>Manage a portfolio of 8 concurrent projects across data operations, AI-enabled workflows, QA improvement, internal tooling, and stakeholder delivery, coordinating priorities, timelines, ownership, risks, and communications across a multicultural team distributed across 7+ countries.</li>
                 </ul>
               </div>
             </article>
@@ -285,5 +317,17 @@
         </div>
       </div>
     </footer>
+    <script>
+      document.querySelectorAll("[data-scroll-target]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const target = document.getElementById(button.dataset.scrollTarget);
+          if (!target) return;
+
+          const direction = Number(button.dataset.scrollDirection || 1);
+          const distance = Math.max(280, target.clientWidth * 0.75);
+          target.scrollBy({ left: direction * distance, behavior: "smooth" });
+        });
+      });
+    </script>
   </body>
 </html>
